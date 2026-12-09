@@ -1,0 +1,88 @@
+/* ============================================================
+   Marca "Vinewood Roleplay" fija arriba de la pantalla.
+
+   Animaciones ligeras para CEF (solo transform y opacity):
+   - Las letras suben y bajan en ola, una detrás de otra.
+   - Un brillo verde respira detrás del texto.
+   ============================================================ */
+.brand {
+    position: fixed;
+    top: 1.6vh;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;           /* nunca bloquea clics */
+    z-index: 5;
+    animation: brand-in 0.9s ease-out both;
+}
+
+.brand__glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 120%;
+    height: 170%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(16, 92, 52, 0.55), transparent);
+    animation: brand-glow 3.2s ease-in-out infinite;
+}
+
+.brand__title {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 0.06em;
+    font-size: clamp(22px, 2.2vw, 44px);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #0e5a31;                         /* verde oscuro */
+    /* borde claro + sombra: se lee sobre cualquier fondo del juego */
+    -webkit-text-stroke: 1px rgba(190, 255, 214, 0.55);
+    text-shadow: 0 2px 0 #062a17, 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.brand__title span {
+    display: inline-block;
+    animation: brand-wave 2.8s ease-in-out infinite;
+}
+
+.brand__sub {
+    position: relative;
+    margin-top: 0.1em;
+    font-size: clamp(11px, 0.9vw, 18px);
+    font-weight: 700;
+    letter-spacing: 0.6em;
+    padding-left: 0.6em;                    /* compensa el espaciado final */
+    text-transform: uppercase;
+    color: #1d8a52;
+    text-shadow: 0 1px 0 #062a17, 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.brand__line {
+    position: relative;
+    width: 60%;
+    height: 2px;
+    margin: 0.35em auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #1d8a52, transparent);
+    animation: brand-line 3.2s ease-in-out infinite;
+}
+
+@keyframes brand-in {
+    from { opacity: 0; transform: translate(-50%, -14px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes brand-wave {
+    0%, 60%, 100% { transform: translateY(0); }
+    30%           { transform: translateY(-5px); }
+}
+@keyframes brand-glow {
+    0%, 100% { opacity: 0.35; }
+    50%      { opacity: 0.9; }
+}
+@keyframes brand-line {
+    0%, 100% { opacity: 0.4; transform: scaleX(0.7); }
+    50%      { opacity: 1;   transform: scaleX(1); }
+}

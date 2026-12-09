@@ -16,7 +16,12 @@
         const tag = document.activeElement && document.activeElement.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
-        if (e.code === 'KeyI') {
+        // samp-cef envía el código de tecla de Windows (keyCode). Se
+        // comprueban las tres formas para que funcione en cualquier caso.
+        const isI = e.keyCode === 73 || e.code === 'KeyI' || (e.key && e.key.toLowerCase() === 'i');
+        const isEsc = e.keyCode === 27 || e.code === 'Escape' || e.key === 'Escape';
+
+        if (isI) {
             const now = Date.now();
             if (now - lastToggle < 300) return;   // evita dobles pulsaciones
             lastToggle = now;
@@ -26,14 +31,14 @@
             return;
         }
 
-        if (e.code === 'Escape' && Inventory.isOpen()) {
+        if (isEsc && Inventory.isOpen()) {
             Inventory.requestClose();
             return;
         }
 
         // Con el inventario abierto: teclas 1-6 usan esas casillas.
-        if (Inventory.isOpen() && /^Digit[1-6]$/.test(e.code)) {
-            Inventory.useSlot(Number(e.code.slice(5)) - 1);
+        if (Inventory.isOpen() && e.keyCode >= 49 && e.keyCode <= 54) {
+            Inventory.useSlot(e.keyCode - 49);
         }
     });
 

@@ -6,6 +6,7 @@
     <title>Vinewood Roleplay — Interfaz</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/inventory.css">
+    <link rel="stylesheet" href="css/brand.css">
 </head>
 <body>
     <!--
@@ -13,6 +14,14 @@
         Todo el juego usa UN navegador transparente; cada sistema es un
         módulo que se muestra u oculta (inventario, HUD, teléfono...).
     -->
+
+    <!-- ===================== MARCA (siempre visible) ===================== -->
+    <div class="brand" aria-hidden="true">
+        <div class="brand__glow"></div>
+        <div class="brand__title"><span style="animation-delay:0.00s">V</span><span style="animation-delay:0.12s">I</span><span style="animation-delay:0.24s">N</span><span style="animation-delay:0.36s">E</span><span style="animation-delay:0.48s">W</span><span style="animation-delay:0.60s">O</span><span style="animation-delay:0.72s">O</span><span style="animation-delay:0.84s">D</span></div>
+        <div class="brand__sub">Roleplay</div>
+        <div class="brand__line"></div>
+    </div>
 
     <!-- ===================== INVENTARIO ===================== -->
     <section class="window inventory" id="inventory" hidden aria-label="Inventario">
