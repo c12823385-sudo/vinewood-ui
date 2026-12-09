@@ -12,6 +12,9 @@
     document.addEventListener('keydown', (e) => {
         if (e.repeat) return;
 
+        // Durante el login no funciona ningún atajo.
+        if (window.Auth && Auth.isOpen()) return;
+
         // Mientras escribe en un campo de la interfaz, no se cuentan atajos.
         const tag = document.activeElement && document.activeElement.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -42,9 +45,8 @@
         }
     });
 
-    // Vista previa en un navegador normal: abre el inventario de ejemplo.
+    // Vista previa en un navegador normal: fondo de ejemplo.
     if (!Bridge.inGame) {
         document.documentElement.style.background = 'linear-gradient(160deg, #3a4a5e, #1c2230 60%, #2d2418)';
-        setTimeout(() => Bridge.emit('inv:alternar'), 300);
     }
 })();

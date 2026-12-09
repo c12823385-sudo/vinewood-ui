@@ -42,6 +42,7 @@
     const Mock = {
         slots: [[1, 3], [2, 2], [3, 1], [4, 1], [5, 1], [6, 2]],
         open: false,
+        attempts: 3,
 
         serialize() {
             const out = [];
@@ -60,6 +61,21 @@
             const n = args.map(Number);
             const s = this.slots;
             switch (event) {
+                case 'auth:enviar': {
+                    // Vista previa: la contraseña de prueba es 123456.
+                    const pass = (args[0].match(/../g) || []).map((h) => String.fromCharCode(parseInt(h, 16))).join('');
+                    setTimeout(() => {
+                        if (location.search.includes('registro') || pass === '123456') {
+                            dispatch('auth:ok', []);
+                            setTimeout(() => dispatch('hud:datos', [76, 40, 1250, 5000, 64, 18, 3, 5, 24, 0, 12]), 1500);
+                        } else if (--this.attempts > 0) {
+                            dispatch('auth:error', ['clave_incorrecta', this.attempts]);
+                        } else {
+                            dispatch('auth:error', ['demasiados_intentos', 0]);
+                        }
+                    }, 600);
+                    break;
+                }
                 case 'inv:alternar':
                     this.open = !this.open;
                     if (this.open) this.send('inv:abrir');
@@ -99,9 +115,9 @@
         },
     };
 
-    // Vista previa: datos de ejemplo para el HUD.
+    // Vista previa: primero el login (añade ?registro a la URL para ver el registro).
     if (!inGame) {
-        setTimeout(() => dispatch('hud:datos', [76, 40, 1250, 5000, 64, 18, 3, 5, 24, 0, 12]), 200);
+        setTimeout(() => dispatch('auth:mostrar', [location.search.includes('registro') ? 'registro' : 'login', 'Carlos_Mendez']), 200);
     }
 
     window.Bridge = Bridge;

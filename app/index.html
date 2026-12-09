@@ -11,7 +11,7 @@
             siempre descarga lo último que se subió a GitHub.
         */
         window.VW_VERSION = new URLSearchParams(location.search).get('v') || String(Date.now());
-        ['base', 'inventory', 'brand', 'hud'].forEach(function (name) {
+        ['base', 'inventory', 'brand', 'hud', 'auth'].forEach(function (name) {
             document.write('<link rel="stylesheet" href="css/' + name + '.css?v=' + VW_VERSION + '">');
         });
     </script>
@@ -22,6 +22,59 @@
         Todo el juego usa UN navegador transparente; cada sistema es un
         módulo que se muestra u oculta (inventario, HUD, teléfono...).
     -->
+
+    <!-- ===================== LOGIN / REGISTRO =====================
+         Va antes de la marca para que el título quede por encima. -->
+    <section class="auth" id="auth" hidden aria-label="Iniciar sesión">
+        <form class="auth__card" id="auth-card" autocomplete="off" novalidate>
+            <div class="auth__badge" aria-hidden="true">VW</div>
+            <p class="eyebrow" id="auth-eyebrow">Bienvenido de nuevo</p>
+            <h1 id="auth-title">Iniciar sesión</h1>
+            <p class="auth__lead" id="auth-lead">Escribe tu contraseña para entrar a la ciudad.</p>
+
+            <div class="auth__user">
+                <span class="auth__avatar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg></span>
+                <div><small>Personaje</small><b id="auth-name">—</b></div>
+            </div>
+
+            <div id="auth-form">
+                <label class="field" id="auth-f-pass">
+                    <span class="field__label">Contraseña</span>
+                    <span class="field__box">
+                        <input type="password" id="auth-pass" maxlength="32" placeholder="Tu contraseña" spellcheck="false">
+                        <button type="button" class="field__eye" id="auth-eye" aria-label="Mostrar contraseña">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5C6.5 5 2.7 9.1 1.5 12c1.2 2.9 5 7 10.5 7s9.3-4.1 10.5-7C21.3 9.1 17.5 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+                        </button>
+                    </span>
+                    <span class="strength" id="auth-strength" hidden><i></i><i></i><i></i><i></i></span>
+                </label>
+
+                <label class="field" id="auth-f-confirm" hidden>
+                    <span class="field__label">Repite la contraseña</span>
+                    <span class="field__box">
+                        <input type="password" id="auth-confirm" maxlength="32" placeholder="Otra vez" spellcheck="false">
+                    </span>
+                </label>
+
+                <p class="auth__error" id="auth-error" role="alert"></p>
+
+                <button type="submit" class="auth__submit" id="auth-submit">
+                    <span class="auth__submit-text" id="auth-submit-text">Entrar</span>
+                    <span class="spinner" aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <div class="auth__welcome" id="auth-welcome" hidden>
+                <div class="check"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg></div>
+                <h2 id="auth-welcome-text">¡Bienvenido!</h2>
+            </div>
+
+            <div class="auth__foot">
+                <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg>Contraseña cifrada</span>
+                <span class="attempts" id="auth-attempts" title="Intentos restantes"><i></i><i></i><i></i></span>
+            </div>
+        </form>
+    </section>
 
     <!-- ===================== MARCA (siempre visible) ===================== -->
     <div class="brand" aria-hidden="true">
@@ -143,7 +196,7 @@
 
     <script>
         // Se cargan en orden, con el mismo número de versión.
-        ['bridge', 'items', 'ui', 'inventory', 'hud', 'main'].forEach(function (name) {
+        ['bridge', 'items', 'ui', 'inventory', 'hud', 'auth', 'main'].forEach(function (name) {
             document.write('<script src="js/' + name + '.js?v=' + VW_VERSION + '"><\/script>');
         });
     </script>
