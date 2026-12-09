@@ -1,0 +1,164 @@
+/* ============================================================
+   HUD — arriba a la derecha (donde estaba el HUD original del GTA,
+   que ahora oculta vinewood_hud.asi)
+
+   Rendimiento en CEF: solo cambia algo cuando llegan datos nuevos.
+   Las únicas animaciones continuas son de opacity (avisos de nivel bajo).
+   ============================================================ */
+.hud {
+    position: fixed;
+    right: 1.6vw;
+    top: 2.5vh;
+    width: 17.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+.hud.is-ready { opacity: 1; }
+
+.hud__card {
+    background: rgba(10, 14, 12, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Fila superior: ID y jugadores ---------- */
+.hud__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.75rem;
+    color: var(--vw-muted);
+}
+.hud__top b { color: var(--vw-text); font-variant-numeric: tabular-nums; }
+.hud__server { display: flex; align-items: center; gap: 0.4rem; }
+.hud__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: #2fd67a;
+}
+
+/* ---------- Dinero y banco ---------- */
+.hud__money { padding: 0.65rem 0.9rem; }
+.money-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+.money-row + .money-row { margin-top: 0.3rem; }
+.money-row svg { width: 1.15rem; height: 1.15rem; flex: none; }
+.money-row__label {
+    flex: 1;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--vw-muted);
+}
+.money-row__value {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.05rem;
+}
+.money-row--cash .money-row__value { color: #3ddc84; font-size: 1.35rem; }
+.money-row--cash svg { color: #3ddc84; }
+.money-row--bank svg { color: #6aa8ff; }
+
+/* destello al cambiar el dinero */
+.money-row__value.up   { animation: flash-up 0.7s ease-out; }
+.money-row__value.down { animation: flash-down 0.7s ease-out; }
+@keyframes flash-up   { from { color: #b6ffd2; } }
+@keyframes flash-down { from { color: #ff8a95; } }
+
+/* ---------- Nivel y XP ---------- */
+.hud__level { padding: 0.6rem 0.9rem 0.7rem; }
+.level-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.4rem;
+}
+.level-head__lvl {
+    font-weight: 800;
+    font-size: 0.95rem;
+}
+.level-head__lvl span { color: #f2b84b; }
+.level-head__xp {
+    font-size: 0.72rem;
+    color: var(--vw-muted);
+    font-variant-numeric: tabular-nums;
+}
+.xpbar {
+    height: 0.4rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+.xpbar__fill {
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #e8772e, #f2b84b);
+    transition: width 0.6s ease-out;
+}
+
+/* ---------- Indicadores circulares ---------- */
+.hud__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+    padding: 0.65rem 0.6rem;
+}
+.stat {
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+.stat svg.ring {
+    width: 3.3rem;
+    height: 3.3rem;
+    transform: rotate(-90deg);
+}
+.ring__bg   { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 4; }
+.ring__fill {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 100 100;           /* el círculo mide 100 */
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s ease-out;
+}
+.stat__icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.25rem;
+    height: 1.25rem;
+    transform: translate(-50%, -62%);
+}
+.stat__value {
+    position: absolute;
+    bottom: 0.55rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.62rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat--health { color: #ff5c6c; }
+.stat--armour { color: #8fb3ff; }
+.stat--hunger { color: #f2a14b; }
+.stat--thirst { color: #4cc9f0; }
+.stat .ring__fill { stroke: currentColor; }
+
+/* nivel bajo: parpadea suave */
+.stat.is-low { animation: low 1s ease-in-out infinite; }
+@keyframes low { 50% { opacity: 0.45; } }
