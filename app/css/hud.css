@@ -1,5 +1,6 @@
 /* ============================================================
-   HUD — abajo a la derecha (el radar del GTA está abajo a la izquierda)
+   HUD — arriba a la derecha (donde estaba el HUD original del GTA,
+   que ahora oculta vinewood_hud.asi)
 
    Rendimiento en CEF: solo cambia algo cuando llegan datos nuevos.
    Las únicas animaciones continuas son de opacity (avisos de nivel bajo).
@@ -7,7 +8,7 @@
 .hud {
     position: fixed;
     right: 1.6vw;
-    bottom: 3vh;
+    top: 2.5vh;
     width: 17.5rem;
     display: flex;
     flex-direction: column;
