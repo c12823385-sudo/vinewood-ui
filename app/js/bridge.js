@@ -99,5 +99,10 @@
         },
     };
 
+    // Vista previa: datos de ejemplo para el HUD.
+    if (!inGame) {
+        setTimeout(() => dispatch('hud:datos', [76, 40, 1250, 5000, 64, 18, 3, 5, 24, 0, 12]), 200);
+    }
+
     window.Bridge = Bridge;
 })();

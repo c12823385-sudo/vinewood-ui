@@ -5,12 +5,12 @@
    El icono es assets/items/<id>.png (PNG 128x128 con transparencia).
    ============================================================ */
 window.ITEMS = {
-    1: { name: 'Hamburguesa',       desc: 'Comida rápida recién hecha. Recupera 20 de vida.' },
-    2: { name: 'Refresco',          desc: 'Lata fría de refresco. Recupera 10 de vida.' },
+    1: { name: 'Hamburguesa',       desc: 'Comida rápida recién hecha. Quita 35 de hambre.' },
+    2: { name: 'Refresco',          desc: 'Lata fría de refresco. Quita 35 de sed.' },
     3: { name: 'Botiquín',          desc: 'Material de primeros auxilios. Restaura toda la vida.' },
     4: { name: 'Chaleco antibalas', desc: 'Protección balística. Llena el chaleco al 100%.' },
     5: { name: 'Teléfono',          desc: 'Tu smartphone. Disponible en la próxima actualización.' },
-    6: { name: 'Cerveza',           desc: 'Recupera 5 de vida, pero te emborracha.' },
+    6: { name: 'Cerveza',           desc: 'Quita 15 de sed, pero te emborracha.' },
     7: { name: 'Maletín',           desc: 'Un maletín cerrado. No se puede usar.' },
 };
 

@@ -26,6 +26,14 @@
         jugador_lejos:     ()  => 'El jugador está demasiado lejos.',
         destino_lleno:     (d) => `${d.extra} no tiene espacio en el inventario.`,
         inventario_lleno:  ()  => 'Tu inventario está lleno.',
+        // Estado del personaje
+        sin_hambre:        ()  => 'No tienes hambre ahora.',
+        sin_sed:           ()  => 'No tienes sed ahora.',
+        hambre_baja:       ()  => 'Tienes hambre. Come algo pronto.',
+        sed_baja:          ()  => 'Tienes sed. Bebe algo pronto.',
+        hambre:            ()  => 'Te estás muriendo de hambre.',
+        sed:               ()  => 'Te estás muriendo de sed.',
+        nivel:             (d) => `¡Subiste a nivel ${d.n}!`,
     };
 
     const box = document.getElementById('toasts');
