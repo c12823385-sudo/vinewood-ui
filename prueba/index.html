@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prueba HTML</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="panel" id="panel" aria-live="polite">
+        <header class="panel__head">
+            <div class="logo" aria-hidden="true">RP</div>
+            <div>
+                <p class="eyebrow">Mod oficial · Prueba de conexión</p>
+                <h1>HTML dentro de SA-MP</h1>
+            </div>
+            <button class="btn-icon" id="btn-cerrar" title="Cerrar panel" aria-label="Cerrar panel">✕</button>
+        </header>
+
+        <section class="checks">
+            <div class="check" id="chk-cef">
+                <span class="dot"></span>
+                <div>
+                    <strong>Navegador CEF</strong>
+                    <small id="txt-cef">Comprobando…</small>
+                </div>
+            </div>
+            <div class="check" id="chk-srv">
+                <span class="dot"></span>
+                <div>
+                    <strong>Servidor → Página</strong>
+                    <small id="txt-srv">Esperando datos de la GM…</small>
+                </div>
+            </div>
+            <div class="check" id="chk-ping">
+                <span class="dot"></span>
+                <div>
+                    <strong>Página → Servidor</strong>
+                    <small id="txt-ping">Pulsa el botón para probar</small>
+                </div>
+            </div>
+        </section>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat__label">Jugador</span>
+                <span class="stat__value" id="val-nombre">—</span>
+            </div>
+            <div class="stat">
+                <span class="stat__label">ID</span>
+                <span class="stat__value" id="val-id">—</span>
+            </div>
+            <div class="stat">
+                <span class="stat__label">Pings</span>
+                <span class="stat__value" id="val-pings">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat__label">Latencia</span>
+                <span class="stat__value" id="val-lat">—</span>
+            </div>
+        </div>
+
+        <button class="btn-primary" id="btn-ping">Enviar ping al servidor</button>
+        <p class="hint">Cuando todo esté en verde, la conexión HTML ↔ Pawn funciona.</p>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
