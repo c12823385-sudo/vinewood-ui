@@ -4,10 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Vinewood Roleplay — Interfaz</title>
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/inventory.css">
-    <link rel="stylesheet" href="css/brand.css">
-    <link rel="stylesheet" href="css/hud.css">
+    <script>
+        /*
+            Anti-caché: el servidor abre esta página como index.html?v=NUMERO.
+            Aquí se usa ese mismo número para pedir CSS y JS, así el juego
+            siempre descarga lo último que se subió a GitHub.
+        */
+        window.VW_VERSION = new URLSearchParams(location.search).get('v') || String(Date.now());
+        ['base', 'inventory', 'brand', 'hud'].forEach(function (name) {
+            document.write('<link rel="stylesheet" href="css/' + name + '.css?v=' + VW_VERSION + '">');
+        });
+    </script>
 </head>
 <body>
     <!--
@@ -134,11 +141,11 @@
     <!-- Notificaciones -->
     <div class="toasts" id="toasts" aria-live="polite"></div>
 
-    <script src="js/bridge.js"></script>
-    <script src="js/items.js"></script>
-    <script src="js/ui.js"></script>
-    <script src="js/inventory.js"></script>
-    <script src="js/hud.js"></script>
-    <script src="js/main.js"></script>
+    <script>
+        // Se cargan en orden, con el mismo número de versión.
+        ['bridge', 'items', 'ui', 'inventory', 'hud', 'main'].forEach(function (name) {
+            document.write('<script src="js/' + name + '.js?v=' + VW_VERSION + '"><\/script>');
+        });
+    </script>
 </body>
 </html>

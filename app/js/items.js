@@ -14,5 +14,5 @@ window.ITEMS = {
     7: { name: 'Maletín',           desc: 'Un maletín cerrado. No se puede usar.' },
 };
 
-window.itemIcon = (id) => 'assets/items/' + id + '.png';
+window.itemIcon = (id) => 'assets/items/' + id + '.png?v=' + (window.VW_VERSION || '1');
 window.itemName = (id) => (ITEMS[id] ? ITEMS[id].name : 'Objeto #' + id);
