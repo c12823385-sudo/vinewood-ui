@@ -3,69 +3,83 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Prueba HTML</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Vinewood Roleplay — Interfaz</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/inventory.css">
 </head>
 <body>
-    <main class="panel" id="panel" aria-live="polite">
-        <header class="panel__head">
-            <div class="logo" aria-hidden="true">RP</div>
-            <div>
-                <p class="eyebrow">Mod oficial · Prueba de conexión</p>
-                <h1>HTML dentro de SA-MP</h1>
+    <!--
+        Interfaz única de Vinewood Roleplay.
+        Todo el juego usa UN navegador transparente; cada sistema es un
+        módulo que se muestra u oculta (inventario, HUD, teléfono...).
+    -->
+
+    <!-- ===================== INVENTARIO ===================== -->
+    <section class="window inventory" id="inventory" hidden aria-label="Inventario">
+        <header class="window__head">
+            <div class="brand-mark" aria-hidden="true">VW</div>
+            <div class="window__titles">
+                <p class="eyebrow">Vinewood Roleplay</p>
+                <h1>Inventario</h1>
             </div>
-            <button class="btn-icon" id="btn-cerrar" title="Cerrar panel" aria-label="Cerrar panel">✕</button>
+            <span class="pill" id="inv-capacity">0 / 24</span>
+            <button class="btn-icon" id="inv-close" title="Cerrar (I / ESC)" aria-label="Cerrar inventario">✕</button>
         </header>
 
-        <section class="checks">
-            <div class="check" id="chk-cef">
-                <span class="dot"></span>
-                <div>
-                    <strong>Navegador CEF</strong>
-                    <small id="txt-cef">Comprobando…</small>
-                </div>
-            </div>
-            <div class="check" id="chk-srv">
-                <span class="dot"></span>
-                <div>
-                    <strong>Servidor → Página</strong>
-                    <small id="txt-srv">Esperando datos de la GM…</small>
-                </div>
-            </div>
-            <div class="check" id="chk-ping">
-                <span class="dot"></span>
-                <div>
-                    <strong>Página → Servidor</strong>
-                    <small id="txt-ping">Pulsa el botón para probar</small>
-                </div>
-            </div>
-        </section>
+        <div class="inventory__body">
+            <div class="inventory__grid" id="inv-grid" role="grid" aria-label="Casillas del inventario"></div>
 
-        <div class="stats">
-            <div class="stat">
-                <span class="stat__label">Jugador</span>
-                <span class="stat__value" id="val-nombre">—</span>
-            </div>
-            <div class="stat">
-                <span class="stat__label">ID</span>
-                <span class="stat__value" id="val-id">—</span>
-            </div>
-            <div class="stat">
-                <span class="stat__label">Pings</span>
-                <span class="stat__value" id="val-pings">0</span>
-            </div>
-            <div class="stat">
-                <span class="stat__label">Latencia</span>
-                <span class="stat__value" id="val-lat">—</span>
-            </div>
+            <aside class="inventory__detail" id="inv-detail">
+                <div class="detail__empty" id="inv-empty">
+                    <p>Selecciona un objeto</p>
+                    <small>Arrastra para mover · Doble clic para usar</small>
+                </div>
+
+                <div class="detail__content" id="inv-content" hidden>
+                    <div class="detail__icon"><img id="inv-d-icon" alt=""></div>
+                    <h2 id="inv-d-name"></h2>
+                    <p class="detail__amount" id="inv-d-amount"></p>
+                    <p class="detail__desc" id="inv-d-desc"></p>
+
+                    <div class="stepper" aria-label="Cantidad">
+                        <button class="stepper__btn" id="inv-qty-minus" aria-label="Menos">−</button>
+                        <span class="stepper__value" id="inv-qty">1</span>
+                        <button class="stepper__btn" id="inv-qty-plus" aria-label="Más">+</button>
+                    </div>
+
+                    <div class="detail__actions">
+                        <button class="btn btn--primary" id="inv-use">Usar</button>
+                        <button class="btn" id="inv-drop">Tirar</button>
+                    </div>
+
+                    <div class="give">
+                        <label class="give__label" for="inv-target">Dar a</label>
+                        <div class="give__row">
+                            <select id="inv-target"></select>
+                            <button class="btn" id="inv-give">Dar</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
         </div>
 
-        <button class="btn-primary" id="btn-ping">Enviar ping al servidor</button>
-        <p class="hint">Cuando todo esté en verde, la conexión HTML ↔ Pawn funciona.</p>
-    </main>
+        <footer class="window__foot">
+            <span><kbd>I</kbd> abrir / cerrar</span>
+            <span><kbd>ESC</kbd> cerrar</span>
+            <span>Arrastra para ordenar</span>
+        </footer>
+    </section>
 
-    <div class="toast" id="toast" role="status"></div>
+    <!-- Objeto que sigue al ratón al arrastrar -->
+    <div class="drag-ghost" id="drag-ghost" hidden><img alt=""></div>
 
-    <script src="app.js"></script>
+    <!-- Notificaciones -->
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <script src="js/bridge.js"></script>
+    <script src="js/items.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
